@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: gap_potential_cpp
+Version: 0.1.0
+Summary: Fast C++ implementation of gap potential field computation
+Author: Your Name
+Requires-Python: >=3.7
+Dynamic: author
+Dynamic: requires-python
+Dynamic: summary
