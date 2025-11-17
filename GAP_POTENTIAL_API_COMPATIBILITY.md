@@ -2,6 +2,19 @@
 
 ## Python vs C++ Return Values
 
+### Methods Available in BOTH:
+- ✓ `compute_circumscribing_circle(pursuer_pos, evader_pos)` 
+- ✓ `compute_tangent_points(pursuer_pos, evader_pos)`
+- ✓ `find_visibility_gaps(pursuer_pos, evader_pos, pursuer_heading, num_rays)`
+- ✓ `evaluate_point_in_gaps(point, gap_functions_result)`
+- ✓ `set_obstacles(obstacles)` (C++ only)
+- ✓ `update_evader_radius(new_radius)` (C++ only)
+
+### Methods Available in Python ONLY:
+- ✗ `get_gap_direction(pursuer_pos, evader_pos, prefer_left)` - Returns escape direction
+- ✗ `clip_obstacles_to_circle(center, radius)` - Internal optimization
+- ✗ `get_best_gap_direction(pursuer_pos, evader_pos)` - Navigation helper
+
 ### `find_visibility_gaps()` Return Dictionary
 
 #### Keys returned by BOTH Python and C++:

@@ -125,6 +125,29 @@ for gap in gap_result['gaps']:
         wedge_count += 1
 ```
 
+### 4. Fixed `get_gap_direction` method call (Line 915)
+**Before:**
+```python
+else:
+    # Draw escape direction if pursuer is inside circle
+    gap_dir = gap_field.get_gap_direction(pursuer_pos_m, evader_pos_m)
+    if gap_dir['target_point']:
+        # Draw escape direction
+```
+
+**After:**
+```python
+else:
+    # Draw escape direction if pursuer is inside circle
+    # Note: get_gap_direction only available in Python version
+    if hasattr(gap_field, 'get_gap_direction'):
+        gap_dir = gap_field.get_gap_direction(pursuer_pos_m, evader_pos_m)
+        if gap_dir['target_point']:
+            # Draw escape direction
+```
+
+**Rationale:** The C++ version doesn't implement `get_gap_direction()` method. Use `hasattr()` to check for method existence before calling.
+
 ## Verification
 
 Test results from `test_gap_api.py`:
@@ -146,6 +169,7 @@ Keys only in C++: []
    - Line 703: Added check for `clipped_obstacles`
    - Lines 728-891: Changed wedge visualization to use `gaps` instead of `gap_potentials`
    - Lines 885-893: Changed gap info display to use `gaps` instead of `gap_potentials`
+   - Line 915: Added check for `get_gap_direction` method existence
    - Line 1038: Added check for `clipped_obstacles`
 
 2. **GAP_POTENTIAL_API_COMPATIBILITY.md** (new)
